@@ -1,0 +1,16 @@
+{
+  "name": "3d-showdeck-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Single-file, offline, cinematic 3D HTML presentations (three.js + procedural audio).",
+  "scripts": {
+    "build": "node build.mjs",
+    "examples": "node build.mjs ../../../../examples/vision2030-fable/ko dist/vision2030.ko.html && node build.mjs ../../../../examples/vision2030-fable/en dist/vision2030.en.html"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__TITLE__</title>
+</head>
+<body>
+<style>
+/* One full-window picture. The only chrome is what the presenter asks for. */
+:root{--panel:rgba(14,16,22,.92);--text:#f2f4f8;--dim:#a4abb8;--sel:#ffd27a;color-scheme:dark}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#04050a;color:var(--text);font:15px/1.5 "Paperlogy",system-ui,-apple-system,"Segoe UI",sans-serif}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none;background:#04050a}
+#ui{position:fixed;inset:0;pointer-events:none}
+#ui>*{pointer-events:auto}
+body.idle{cursor:none}
+.notes{position:absolute;left:0;right:0;bottom:0;padding:18px max(24px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:start;backdrop-filter:blur(10px)}
+.notes p{margin:0;max-width:78ch;font-size:19px;line-height:1.65;white-space:pre-line}
+.notes .meta{color:var(--dim);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:13px}
+.over{position:absolute;inset:0;background:rgba(8,9,13,.97);overflow:auto;padding:40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:22px;align-content:start}
+.over button{all:unset;cursor:pointer;display:grid;gap:8px}
+.over .th{aspect-ratio:16/9;background:#14161d center/cover;outline:2px solid transparent;outline-offset:3px;border-radius:4px}
+.over button:hover .th,.over button:focus-visible .th,.over button[aria-current=true] .th{outline-color:var(--sel)}
+.over span{color:var(--dim);font-size:14px}
+.help{position:absolute;right:24px;bottom:24px;background:var(--panel);padding:18px 22px;display:grid;grid-template-columns:auto auto;gap:4px 20px;max-width:calc(100vw - 48px);border-radius:10px;backdrop-filter:blur(10px)}
+.help b{font-weight:500}.help span{color:var(--dim)}
+.toast{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:var(--panel);padding:8px 16px;font-size:14px;transition:opacity .4s;border-radius:999px;pointer-events:none}
+.load{position:absolute;inset:0;background:#04050a;color:#c9d2e6;display:grid;place-content:center;gap:16px;font:300 15px "Paperlogy",system-ui,sans-serif;letter-spacing:.32em;transition:opacity .9s}
+.load p{margin:0;text-align:center}
+.load div{width:min(280px,60vw);height:1px;background:rgba(255,255,255,.14)}
+.load i{display:block;height:100%;width:0;background:#ffd27a;box-shadow:0 0 12px #ffd27a;transition:width .2s}
+.load.err{letter-spacing:0;max-width:60ch;margin:auto;white-space:pre-wrap}
+.sound-pill{position:absolute;left:24px;bottom:24px;background:rgba(16,18,24,.6);color:#f2f4f8;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 16px;font:500 13px/1.2 "Paperlogy",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);transition:opacity .45s,transform .25s;z-index:20}
+.sound-pill:hover{background:rgba(28,32,42,.94);transform:translateY(-1px)}
+.sound-pill.dim{opacity:.0}
+body:not(.idle) .sound-pill.dim{opacity:.35}
+.sound-pill.dim:hover{opacity:1}
+body.idle .sound-pill{opacity:0}
+.cue{position:absolute;right:28px;bottom:26px;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 16px;border-radius:999px;background:rgba(10,12,18,.45);border:1px solid rgba(255,255,255,.14);color:#e9edf5;font:500 14px/1 "Paperlogy",system-ui,sans-serif;letter-spacing:.04em;opacity:0;transform:translateY(6px);transition:opacity .5s,transform .5s;pointer-events:none;backdrop-filter:blur(6px);overflow:hidden}
+.cue.on{opacity:.85;transform:none}
+.cue .dots{display:flex;gap:5px}.cue .dots:empty{display:none}
+.cue .dots b{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.28)}.cue .dots b.f{background:#ffd27a}
+.cue .chev{font-size:20px;line-height:14px;color:#ffd27a;animation:nudge 1.4s ease-in-out infinite}
+.cue .ab{position:absolute;left:0;right:0;bottom:0;height:2px;background:#ffd27a;transform-origin:left;transform:scaleX(0);opacity:0}.cue.auto .ab{opacity:.85}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+</style>
+<canvas id="stage" tabindex="0" aria-label="__TITLE__"></canvas>
+<div id="ui"><div class="load" id="load"><p>__LOADER__</p><div><i id="bar"></i></div></div></div>
+<script>/* Includes three.js
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Fonts (subset, embedded): Paperlogy, Nanum Myeongjo, Nanum Pen Script, Nanum Brush Script
+— each licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Coastlines: Natural Earth (public domain).
+*/
+window.__FONTS=/*__FONTS__*/{};
+</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

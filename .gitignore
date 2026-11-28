@@ -1,0 +1,9 @@
+node_modules/
+.build/
+dist/
+**/gen/
+**/fonts/*.ttf
+**/fonts/*.otf
+.DS_Store
+**/build/
+**/verify/
