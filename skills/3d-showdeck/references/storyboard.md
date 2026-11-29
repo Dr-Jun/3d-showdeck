@@ -12,7 +12,7 @@ The deck is only as good as its story. Write this before any code.
 
 ## 2. Arc
 Order by what convinces this audience, not by the order of the source.
-A strong default, taken from the reference's structure (`quality-bar.md`):
+A strong default (`quality-bar.md`, story pacing):
 
 1. **Hook with restraint** — start quiet or plain, then break it within 60 s with a surprise that shows what the deck can do.
 2. **Reframe** — the main claim turned into a physical object at true scale.

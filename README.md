@@ -38,13 +38,12 @@ No slides. No video files. No internet. **Double-click and present.**
 ## 🎯 The goal
 
 Give the skill a topic and its material: a career plan, a product launch, a research result, a lecture or a pitch.
-It produces a keynote that reaches the level of a **benchmark single-file WebGL presentation** that we took apart in a real browser.
-That benchmark has:
-- 13 scenes and 43 beats;
-- about 312 custom shaders and zero model files;
+It produces a keynote that plays like a film, held to a bar of **22 checkable items**:
+- one offline HTML file with zero network requests;
+- custom shaders and zero model files;
 - transitions that turn each image into the next idea;
 - a synthesized score;
-- zero network requests.
+- presenter tools: notes, overview, autoplay.
 
 It is a **method, not a template.** There are no scenes to copy. Every deck's story, 3D world, objects, transitions and sound are designed from its own topic.
 
@@ -52,7 +51,7 @@ It is a **method, not a template.** There are no scenes to copy. Every deck's st
 
 ```mermaid
 flowchart LR
-  A[🔬 Study a reference<br/>set the bar] --> B[📚 Facts<br/>with sources]
+  A[🎯 Set the bar<br/>22 items] --> B[📚 Facts<br/>with sources]
   B --> C[💡 Message → physical idea<br/>one object, one operation per beat]
   C --> D[📝 Story table<br/>pacing · transitions · bookend]
   D --> E{🚦 Originality gate}
@@ -64,7 +63,7 @@ flowchart LR
   H --> I[🔒 Public edition · 🌐 translation]
 ```
 
-1. **Study the reference and set the bar.** Capture every beat in a browser and read how it renders, animates and sounds. Take the techniques, never the content.
+1. **Set the bar.** Start from the 22 items. If you bring a reference deck, capture every beat in a browser and read how it renders, animates and sounds. Take the techniques, never the content.
 2. **Facts first.** Every number on screen has a source.
 3. **Turn each message into a physical idea:** a quantity at true scale, one object per scene, one operation per beat. The topic's own medium (its documents, parts, interface) becomes the recurring material.
 4. **Story table:** a surprise in the first minute, one hero beat per scene, purpose-built transitions, and an ending that returns to the opening.

@@ -1,7 +1,7 @@
 # Look: rendering techniques
 
 These are techniques, not scenes. Combine them into new images for each topic.
-The numbers are ranges measured on the reference deck (see `quality-bar.md`).
+The numbers are working ranges for this bar (see `quality-bar.md`).
 
 ## Image chain
 - Render into HalfFloat (HDR) targets. Then: multi-mip bloom with a soft threshold and firefly clamp → exposure →

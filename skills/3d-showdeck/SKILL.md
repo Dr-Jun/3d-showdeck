@@ -1,13 +1,12 @@
 ---
 name: 3d-showdeck
-description: Turn any topic and its source material into a cinematic, real-time 3D presentation in ONE offline HTML file, at the quality of a benchmark single-file WebGL keynote. The bar includes 22 checkable items, custom shaders, transitions that carry the argument, per-glyph typography, a synthesized score and presenter tools. The story, world, objects, transitions and sound are designed from the topic, never reused from earlier decks. Use when someone asks for a "3D HTML deck", a "showreel-style presentation", a "keynote that looks like a film", or wants a reference deck's level applied to a new subject.
+description: Turn any topic and its source material into a cinematic, real-time 3D presentation in ONE offline HTML file, held to a film-grade bar of 22 checkable items: custom shaders, transitions that carry the argument, per-glyph typography, a synthesized score and presenter tools. The story, world, objects, transitions and sound are designed from the topic, never reused from earlier decks. Use when someone asks for a "3D HTML deck", a "showreel-style presentation", a "keynote that looks like a film", or brings a reference deck whose level they want on a new subject.
 ---
 
 # 3D Showdeck
 
-**Goal:** on any topic, reach the level of the reference deck described in `references/quality-bar.md`.
-That deck is a single 5 MB offline HTML with 13 scenes, about 312 custom shaders, zero model files, and
-transitions that turn each image into the next idea.
+**Goal:** on any topic, reach the bar in `references/quality-bar.md`: one offline HTML file, custom shaders,
+zero model files, and transitions that turn each image into the next idea.
 
 This skill is a **method** for getting there. It is not a template:
 - `engines/` contains rendering libraries with **no scenes in them**.
@@ -16,15 +15,15 @@ This skill is a **method** for getting there. It is not a template:
 
 ## Workflow
 
-### 1. Study the reference and set the bar
+### 1. Set the bar
 Read `references/quality-bar.md`: the 22 items, the method, and what separates that level.
-If the user brings another reference, analyze it the same way before designing:
+If the user brings a reference deck, analyze it the same way before designing:
 - run it in a browser;
 - capture every beat;
 - read how it renders, animates text, transitions and makes sound.
 
 Write down three things: the techniques to adopt, the bar to beat, and what does not fit the topic.
-Take the techniques. Never take the reference's subject, metaphors, scene order or wording.
+Take the techniques. Never take a reference's subject, metaphors, scene order or wording.
 
 ### 2. Facts first
 Keep a fact sheet: claim → value → source → verified?
@@ -52,7 +51,7 @@ Write one row per beat: scene → beat → what moves → on-screen words (≤ 1
 
 ### 5. Originality gate
 Redesign before writing code if either of these is true:
-- the plan resembles the reference or an example: same metaphors, same objects, same scene order, same transitions;
+- the plan resembles a reference or an earlier deck: same metaphors, same objects, same scene order, same transitions;
 - a scene could be swapped into another topic's deck unchanged.
 
 Show the user the story table and a one-line visual concept per scene. Get an OK, unless the user said to go ahead.
