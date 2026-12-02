@@ -11,7 +11,7 @@
 
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-ff7ab8?style=for-the-badge&labelColor=0a0e1c)](skills/3d-showdeck/SKILL.md)
 [![품질 기준](https://img.shields.io/badge/품질_기준-22개_항목-ffd27a?style=for-the-badge&labelColor=0a0e1c)](skills/3d-showdeck/references/quality-bar.md)
-[![실행 예시](https://img.shields.io/badge/▶_실행_예시-덱_4개-7aa2ff?style=for-the-badge&labelColor=0a0e1c)](https://awesomejun.github.io/3d-showdeck/demo/)
+[![실행 예시](https://img.shields.io/badge/▶_실행_예시-덱_4개-7aa2ff?style=for-the-badge&labelColor=0a0e1c)](https://dr-jun.github.io/3d-showdeck/demo/)
 
 ![Built with Claude Fable 5.2](https://img.shields.io/badge/built_with-Claude_Fable_5.2-d97757?style=flat-square&labelColor=1a1a1a)
 ![Built with Claude Opus 5.5](https://img.shields.io/badge/built_with-Claude_Opus_5.5-d97757?style=flat-square&labelColor=1a1a1a)
@@ -91,8 +91,8 @@ flowchart LR
 
 | | 실행 1 · Claude Fable 5.2 | 실행 2 · Claude Opus 5.5 |
 |---|:---:|:---:|
-| 🇰🇷 한국어 | [**▶ 보기**](https://awesomejun.github.io/3d-showdeck/demo/fable/vision2030.ko.html) | [**▶ 보기**](https://awesomejun.github.io/3d-showdeck/demo/opus/vision2030.ko.html) |
-| 🇺🇸 English | [**▶ Play**](https://awesomejun.github.io/3d-showdeck/demo/fable/vision2030.en.html) | [**▶ Play**](https://awesomejun.github.io/3d-showdeck/demo/opus/vision2030.en.html) |
+| 🇰🇷 한국어 | [**▶ 보기**](https://dr-jun.github.io/3d-showdeck/demo/fable/vision2030.ko.html) | [**▶ 보기**](https://dr-jun.github.io/3d-showdeck/demo/opus/vision2030.ko.html) |
+| 🇺🇸 English | [**▶ Play**](https://dr-jun.github.io/3d-showdeck/demo/fable/vision2030.en.html) | [**▶ Play**](https://dr-jun.github.io/3d-showdeck/demo/opus/vision2030.en.html) |
 | 세계 | 입자 은하, 금빛 트로피, 3D 책, 로봇 실험실, 새벽 도로 | 빛의 실이 가로지르는 하나의 구름 바다 |
 | 분량 | 10장면 · 38컷 | 8장면 · 31컷 |
 
@@ -144,7 +144,7 @@ demo/                            빌드된 예시 덱
 ## 🚀 사용법
 
 ```bash
-git clone https://github.com/awesomejun/3d-showdeck.git
+git clone https://github.com/dr-jun/3d-showdeck.git
 cp -R 3d-showdeck/skills/3d-showdeck ~/.claude/skills/      # Claude Code 개인 스킬
 ```
 

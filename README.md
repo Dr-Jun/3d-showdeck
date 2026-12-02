@@ -11,7 +11,7 @@ No slides. No video files. No internet. **Double-click and present.**
 
 [![Claude Skill](https://img.shields.io/badge/Claude-Skill-ff7ab8?style=for-the-badge&labelColor=0a0e1c)](skills/3d-showdeck/SKILL.md)
 [![Quality bar](https://img.shields.io/badge/Quality_bar-22_items-ffd27a?style=for-the-badge&labelColor=0a0e1c)](skills/3d-showdeck/references/quality-bar.md)
-[![Example runs](https://img.shields.io/badge/▶_Example_runs-4_decks-7aa2ff?style=for-the-badge&labelColor=0a0e1c)](https://awesomejun.github.io/3d-showdeck/demo/)
+[![Example runs](https://img.shields.io/badge/▶_Example_runs-4_decks-7aa2ff?style=for-the-badge&labelColor=0a0e1c)](https://dr-jun.github.io/3d-showdeck/demo/)
 
 ![Built with Claude Fable 5.2](https://img.shields.io/badge/built_with-Claude_Fable_5.2-d97757?style=flat-square&labelColor=1a1a1a)
 ![Built with Claude Opus 5.5](https://img.shields.io/badge/built_with-Claude_Opus_5.5-d97757?style=flat-square&labelColor=1a1a1a)
@@ -92,8 +92,8 @@ They are shown as evidence, not as templates. They fall short of the 22-item bar
 
 | | Run 1 · Claude Fable 5.2 | Run 2 · Claude Opus 5.5 |
 |---|:---:|:---:|
-| 🇺🇸 English | [**▶ Play**](https://awesomejun.github.io/3d-showdeck/demo/fable/vision2030.en.html) | [**▶ Play**](https://awesomejun.github.io/3d-showdeck/demo/opus/vision2030.en.html) |
-| 🇰🇷 한국어 | [**▶ 보기**](https://awesomejun.github.io/3d-showdeck/demo/fable/vision2030.ko.html) | [**▶ 보기**](https://awesomejun.github.io/3d-showdeck/demo/opus/vision2030.ko.html) |
+| 🇺🇸 English | [**▶ Play**](https://dr-jun.github.io/3d-showdeck/demo/fable/vision2030.en.html) | [**▶ Play**](https://dr-jun.github.io/3d-showdeck/demo/opus/vision2030.en.html) |
+| 🇰🇷 한국어 | [**▶ 보기**](https://dr-jun.github.io/3d-showdeck/demo/fable/vision2030.ko.html) | [**▶ 보기**](https://dr-jun.github.io/3d-showdeck/demo/opus/vision2030.ko.html) |
 | World | particle galaxy, gold trophy, 3D book, robot lab, dawn road | one cloud sea crossed by a thread of light |
 | Size | 10 scenes · 38 beats | 8 scenes · 31 beats |
 
@@ -145,7 +145,7 @@ demo/                            built example decks
 ## 🚀 Use it
 
 ```bash
-git clone https://github.com/awesomejun/3d-showdeck.git
+git clone https://github.com/dr-jun/3d-showdeck.git
 cp -R 3d-showdeck/skills/3d-showdeck ~/.claude/skills/      # Claude Code: personal skills
 ```
 
